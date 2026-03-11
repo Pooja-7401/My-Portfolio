@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter);
+}
+
+/* ── LIGHT MODE ─────────────────────────────────────── */
+:root {
+  --bg:        #f8f8f8;
+  --bg-alt:    #f1f1f3;
+  --surface:   #ffffff;
+  --border:    rgba(0,0,0,0.07);
+  --fg:        #0f0f10;
+  --fg-muted:  #6b7280;
+  --accent1:   #7c3aed;   /* violet */
+  --accent2:   #2563eb;   /* blue   */
+}
+
+/* ── DARK MODE ──────────────────────────────────────── */
+.dark {
+  --bg:        #09090b;
+  --bg-alt:    #111113;
+  --surface:   #18181b;
+  --border:    rgba(255,255,255,0.08);
+  --fg:        #fafafa;
+  --fg-muted:  #a1a1aa;
+  --accent1:   #a78bfa;
+  --accent2:   #60a5fa;
+}
+
+/* ── TAILWIND ALIASES ───────────────────────────────── */
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    @apply antialiased font-sans;
+    transition: background-color 0.3s ease, color 0.2s ease;
+  }
+  * { border-color: var(--border); }
+}
+
+/* ── UTILITY CLASSES ────────────────────────────────── */
+@layer utilities {
+
+  /* Gradient text */
+  .text-gradient {
+    background: linear-gradient(135deg, var(--accent1), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Glass card */
+  .glass {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 2px 24px rgba(0,0,0,0.05);
+  }
+  .dark .glass {
+    box-shadow: 0 2px 24px rgba(0,0,0,0.4);
+  }
+
+  /* Glow hover for cards */
+  .card-glow {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .card-glow:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 40px rgba(124, 58, 237, 0.18);
+  }
+  .dark .card-glow:hover {
+    box-shadow: 0 8px 40px rgba(167, 139, 250, 0.2);
+  }
+
+  /* Gradient accent border on hover */
+  .accent-border {
+    border: 1px solid var(--border);
+    transition: border-color 0.3s ease;
+  }
+  .accent-border:hover {
+    border-color: var(--accent1);
+  }
+
+  /* Gradient background blob  */
+  .blob {
+    border-radius: 9999px;
+    filter: blur(80px);
+    opacity: 0.18;
+  }
+  .dark .blob { opacity: 0.25; }
+
+  /* Button primary */
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent1), var(--accent2));
+    color: #fff;
+    @apply px-6 py-3 rounded-xl font-semibold text-sm inline-flex items-center gap-2;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  /* Button outline */
+  .btn-outline {
+    border: 1.5px solid var(--border);
+    color: var(--fg);
+    @apply px-6 py-3 rounded-xl font-semibold text-sm inline-flex items-center gap-2;
+    transition: border-color 0.2s, transform 0.2s, background 0.2s;
+  }
+  .btn-outline:hover {
+    border-color: var(--accent1);
+    background: rgba(124,58,237,0.06);
+    transform: translateY(-1px);
+  }
+
+  /* Section wrapper */
+  .section-wrap {
+    @apply mx-auto w-full max-w-6xl px-6;
+  }
+
+  /* Section heading */
+  .section-title {
+    @apply text-4xl md:text-5xl font-bold tracking-tight mb-4;
+  }
+
+  /* Tag pill  */
+  .tag {
+    @apply text-xs font-medium px-3 py-1 rounded-full;
+    background: rgba(124,58,237,0.1);
+    color: var(--accent1);
+    border: 1px solid rgba(124,58,237,0.2);
+  }
+}
